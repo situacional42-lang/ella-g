@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ella G · Moda praia</title>
+<meta name="description" content="Ella G Moda Praia: biquínis cortininha, tomara que caia, top com aro, tube tops e macaquinhos em dezenas de cores. Escolha no site e feche o pedido pelo Instagram.">
+<meta name="theme-color" content="#336C88">
+<meta property="og:title" content="Ella G · Moda praia">
+<meta property="og:description" content="Biquíni bom e bonito, em todas as cores do verão.">
+<meta property="og:image" content="img/abertura.jpg">
+<link rel="icon" href="img/icone.png">
+<link rel="apple-touch-icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Allison&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --espuma: #F4F8FA;     /* fundo: branco azulado, como a sacola da loja */
+    --branco: #FFFFFF;
+    --ceu: #7FB4CB;        /* o azul do círculo do logo */
+    --agua: #DCECF3;       /* o mesmo azul, bem claro, pra blocos */
+    --mar: #336C88;        /* o azul do logo, escurecido pra dar leitura em botão e texto */
+    --fundo: #1E4257;      /* títulos e rodapé */
+    --tinta: #22343F;      /* texto corrido */
+    --apagado: #5B7380;
+    --linha: #CFE2EA;
+    --concreto: #DAD7D2;   /* o cimento cinza onde a loja fotografa as peças */
+    --sol: #F5C842;
+    --script: "Allison", "Snell Roundhand", cursive;
+    --sans: "Jost", system-ui, sans-serif;
+    --raio: 999px;
+    --largura: 1180px;
+    /* a cartela: as cores das peças empilhadas, como nos posts de "descubra a sua cor" */
+    --cartela: linear-gradient(90deg, #E0367A 0 14.28%, #F27420 0 28.56%, #F5C842 0 42.84%, #1F8A55 0 57.12%, #9ED0EC 0 71.4%, #1F4FD1 0 85.68%, #5E3326 0);
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { margin: 0; background: var(--espuma); color: var(--tinta); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--mar); outline-offset: 3px; }
+  .miolo { width: min(100% - 40px, var(--largura)); margin-inline: auto; }
+
+  h1, h2, h3 { font-family: var(--sans); color: var(--fundo); font-weight: 500; margin: 0; }
+  h2 { font-size: clamp(32px, 6vw, 48px); line-height: 1.08; letter-spacing: -.015em; }
+  /* a palavra em letra de mão, como o "Ella G" do logo */
+  h1 em, h2 em { font-family: var(--script); font-style: normal; font-weight: 400; color: var(--mar); font-size: 1.55em; line-height: .5; letter-spacing: 0; }
+  .sub { color: var(--apagado); margin: 10px 0 0; }
+  /* o "MODA PRAIA" do logo: caixa alta espaçada */
+  .sobre { display: block; font-size: 12px; font-weight: 600; letter-spacing: .34em; text-transform: uppercase; color: var(--mar); margin-bottom: 14px; }
+
+  /* ---------- botões ---------- */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 28px;
+         border-radius: var(--raio); border: 1.5px solid var(--mar); font-weight: 600; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none;
+         background: var(--mar); color: var(--branco); transition: background .2s, color .2s, border-color .2s; }
+  .btn:hover { background: var(--fundo); border-color: var(--fundo); }
+  .btn.claro { background: transparent; color: var(--mar); }
+  .btn.claro:hover { background: var(--branco); }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+
+  /* ---------- faixa de aviso + topo ---------- */
+  .aviso-topo { background: var(--mar); color: var(--branco); font-size: 12px; font-weight: 500; text-align: center; padding: 9px 16px; letter-spacing: .16em; text-transform: uppercase; }
+  .aviso-topo b { font-weight: 700; }
+  .topo { position: sticky; top: 0; z-index: 20; background: rgba(244,248,250,.92); backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+  .topo.rolou { border-bottom-color: var(--linha); }
+  .topo .miolo { display: flex; align-items: center; gap: 24px; height: 70px; }
+  .marca { display: flex; align-items: center; text-decoration: none; }
+  .marca img { height: 48px; width: auto; }
+  .menu { display: none; gap: 28px; margin-left: auto; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--mar); }
+  .menu a { text-decoration: none; padding: 6px 0; border-bottom: 1.5px solid transparent; }
+  .menu a:hover { border-bottom-color: var(--ceu); }
+  /* a sacola da loja: branca, com alça azul */
+  .botao-sacola { margin-left: auto; position: relative; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px;
+                  border-radius: var(--raio); border: 1.5px solid var(--linha); background: var(--branco); font-size: 12.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--fundo); }
+  .botao-sacola svg { width: 20px; height: 20px; }
+  .botao-sacola .alca { stroke: var(--ceu); }
+  .botao-sacola .qtd { min-width: 20px; height: 20px; border-radius: 10px; background: var(--mar); color: #fff; font-size: 11px; display: grid; place-items: center; padding: 0 5px; }
+  .botao-sacola .qtd:empty { display: none; }
+  @media (min-width: 900px) { .menu { display: flex; } .botao-sacola { margin-left: 8px; } }
+
+  /* ---------- abertura: a foto com a pilha de cores ao lado ---------- */
+  .abertura .miolo { display: grid; gap: 34px; padding: 22px 0 64px; align-items: center; }
+  .vitrine-inicio { position: relative; width: min(100% - 40px, 430px); margin: 0 auto; }
+  .vitrine-inicio .foto { aspect-ratio: 3 / 4; border-radius: 26px; overflow: hidden; background: var(--concreto); }
+  .vitrine-inicio .foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  /* a pilha: tops dobrados um em cima do outro, saindo de trás da foto */
+  .pilha { position: absolute; right: -26px; bottom: 34px; display: grid; gap: 5px; justify-items: end; }
+  .pilha i { display: block; height: 18px; width: calc(64px + var(--n) * 7px); border-radius: 9px 4px 4px 9px; background: var(--c); box-shadow: 0 1px 0 rgba(0,0,0,.08); }
+  .selo-preco { position: absolute; left: -14px; bottom: 26px; background: var(--branco); border-radius: 18px; padding: 12px 16px 10px; box-shadow: 0 6px 24px rgba(30,66,87,.14); line-height: 1.15; }
+  .selo-preco small { display: block; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--apagado); }
+  .selo-preco b { display: block; font-size: 20px; font-weight: 600; color: var(--fundo); margin-top: 4px; }
+  .selo-preco span { font-family: var(--script); font-size: 30px; color: var(--mar); line-height: .9; }
+  @media (prefers-reduced-motion: no-preference) {
+    .vitrine-inicio .foto { animation: surgir .8s ease-out both; }
+    .pilha i { animation: dobra .55s cubic-bezier(.2,.8,.3,1) both; animation-delay: calc(350ms + var(--n) * 70ms); }
+    .selo-preco { animation: surgir .6s .9s ease-out both; }
+    @keyframes surgir { from { opacity: 0; transform: translateY(14px); } }
+    @keyframes dobra { from { opacity: 0; transform: translateX(-30px); } }
+  }
+  .abertura h1 { font-size: clamp(36px, 8vw, 62px); line-height: 1.08; letter-spacing: -.02em; }
+  .abertura .texto { text-align: center; }
+  .abertura .texto p { font-size: 17px; max-width: 40ch; margin: 18px auto 28px; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  @media (min-width: 900px) {
+    .abertura .miolo { grid-template-columns: 1.1fr 1fr; gap: 72px; padding: 44px 0 88px; }
+    .abertura .texto { text-align: left; order: -1; }
+    .abertura .texto p { margin-left: 0; }
+    .acoes { justify-content: flex-start; }
+  }
+
+  /* faixa: a cartela de cores em cima, os recados embaixo */
+  .faixa { background: var(--fundo); color: var(--branco); }
+  .faixa::before { content: ""; display: block; height: 8px; background: var(--cartela); }
+  .faixa ul { list-style: none; margin: 0 auto; padding: 15px 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 30px; font-size: 12px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; }
+  .faixa li { display: flex; align-items: center; gap: 10px; }
+  .faixa li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ceu); }
+
+  section { padding: 80px 0; }
+  .cabeca { text-align: center; margin-bottom: 36px; }
+  /* a cartela pequena embaixo de cada título */
+  .cabeca h2::after, .orn::after { content: ""; display: block; width: 84px; height: 6px; margin: 16px auto 0; border-radius: 3px; background: var(--cartela); }
+
+  /* ---------- peça em destaque ---------- */
+  .destaque { background: var(--branco); }
+  .destaque .miolo { display: grid; gap: 34px; align-items: center; }
+  .destaque .vitrine { position: relative; aspect-ratio: 3/4; border-radius: 26px; overflow: hidden; background: var(--concreto); max-width: 480px; width: 100%; margin: 0 auto; }
+  .destaque .vitrine img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .35s; }
+  .destaque .info h2 { margin-bottom: 14px; }
+  .destaque .info p { max-width: 42ch; margin: 0 0 22px; }
+  .destaque .preco-dst { font-size: 19px; font-weight: 600; color: var(--fundo); margin: -8px 0 22px; }
+  .paleta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
+  .paleta button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(30,66,87,.2); background: var(--c); padding: 0; position: relative; }
+  .paleta button.sem::before { content: ""; position: absolute; left: 50%; top: 6px; bottom: 6px; width: 1.5px; background: rgba(30,66,87,.6); transform: rotate(45deg); }
+  .paleta button[aria-pressed="true"]::after { content: ""; position: absolute; inset: -6px; border: 1.5px solid var(--mar); border-radius: 50%; }
+  .nome-cor { font-family: var(--script); font-size: 44px; line-height: 1; color: var(--mar); margin: 10px 0 24px; min-height: 1em; }
+  @media (min-width: 900px) { .destaque .miolo { grid-template-columns: 1fr 1fr; gap: 80px; } }
+
+  /* ---------- coleção ---------- */
+  .filtros { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 32px; }
+  .filtros button { height: 40px; padding: 0 18px; border-radius: var(--raio); border: 1.5px solid var(--linha); background: transparent; font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--mar); }
+  .filtros button:hover { border-color: var(--ceu); }
+  .filtros button[aria-pressed="true"] { background: var(--mar); border-color: var(--mar); color: var(--branco); }
+  .grade { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px 12px; }
+  @media (min-width: 760px) { .grade { grid-template-columns: repeat(3, 1fr); gap: 36px 22px; } }
+  @media (min-width: 1100px) { .grade { grid-template-columns: repeat(4, 1fr); } }
+  .peca { display: flex; flex-direction: column; gap: 9px; }
+  .peca .capa { position: relative; display: block; width: 100%; aspect-ratio: 3/4; border: 0; padding: 0; border-radius: 18px; overflow: hidden; background: var(--concreto); }
+  .peca .capa img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+  .peca .capa:hover img { transform: scale(1.035); }
+  .peca .selo { position: absolute; top: 10px; left: 10px; background: var(--branco); color: var(--fundo); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; padding: 5px 10px; border-radius: var(--raio); }
+  .peca .selo.off { background: var(--sol); }
+  .peca h3 { font-size: 17px; font-weight: 500; line-height: 1.25; margin-top: 4px; }
+  .peca h3 button { border: 0; background: none; padding: 0; text-align: left; font: inherit; color: inherit; }
+  .peca .linha { display: flex; flex-direction: column; gap: 2px; font-size: 14px; color: var(--apagado); }
+  @media (min-width: 760px) { .peca .linha { flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; } }
+  .peca .preco { font-weight: 600; color: var(--fundo); }
+  .preco s { font-weight: 400; color: var(--apagado); margin-right: 4px; }
+  .preco .combo { display: block; font-weight: 500; font-size: .82em; color: var(--mar); }
+  .bolinhas { display: flex; flex-wrap: wrap; gap: 6px; }
+  .bolinhas button { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(30,66,87,.2); background: var(--c); padding: 0; position: relative; }
+  .bolinhas button[aria-pressed="true"]::after { content: ""; position: absolute; inset: -4px; border: 1.25px solid var(--mar); border-radius: 50%; }
+
+  /* ---------- cartões (entregas, trocas) ---------- */
+  .cartao { position: relative; background: var(--branco); border-radius: 22px; padding: 26px 24px; border-top: 6px solid var(--c, var(--ceu)); }
+  .cartao h3 { font-size: 21px; margin-bottom: 8px; }
+  .cartao p { margin: 0; }
+  .cartao p + p { margin-top: 10px; }
+  .medidas { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 12px; max-width: 820px; margin: 0 auto; }
+  .medidas .tam { text-align: center; padding: 22px 10px 18px; }
+  .medidas .tam b { display: block; font-weight: 500; font-size: 46px; line-height: 1; color: var(--fundo); }
+  .medidas .tam span { display: block; margin-top: 8px; font-size: 13.5px; color: var(--apagado); }
+  .medidas .tam span strong { color: var(--fundo); font-weight: 600; }
+  .medidas.cm { grid-template-columns: 1fr; max-width: 760px; }
+  .medida { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 18px; }
+  .medida .letra { text-align: center; }
+  .medida .letra b { display: block; font-weight: 500; font-size: 50px; line-height: 1; color: var(--fundo); }
+  .medida .letra span { font-size: 12.5px; font-weight: 600; color: var(--mar); white-space: nowrap; }
+  .medida dl { margin: 0; display: grid; }
+  .medida dl div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--linha); }
+  .medida dl div:last-child { border-bottom: 0; }
+  .medida dt { color: var(--apagado); }
+  .medida dd { margin: 0; font-weight: 600; color: var(--fundo); }
+  .dica { text-align: center; max-width: 52ch; margin: 26px auto 0; }
+  .dica b { color: var(--fundo); }
+
+  .infos { background: var(--agua); }
+  .infos .duas { display: grid; gap: 14px; }
+  @media (min-width: 700px) { .infos .duas { grid-template-columns: repeat(3, 1fr); } }
+  .infos ul { margin: 0; padding-left: 18px; }
+  .infos li + li { margin-top: 8px; }
+
+  /* ---------- a loja ---------- */
+  .historia .miolo { display: grid; gap: 44px; align-items: center; }
+  .historia figure { position: relative; margin: 0; max-width: 400px; width: calc(100% - 30px); margin-inline: auto; }
+  .historia figure img { position: relative; width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 26px; background: var(--concreto); }
+  .historia figcaption { position: absolute; right: -12px; bottom: 22px; background: var(--branco); padding: 10px 16px; border-radius: 14px; font-size: 13px; color: var(--apagado); box-shadow: 0 6px 24px rgba(30,66,87,.12); }
+  .historia blockquote { margin: 0; font-size: clamp(26px, 3.6vw, 36px); font-weight: 500; line-height: 1.2; color: var(--fundo); max-width: 22ch; }
+  .historia .assina { margin: 14px 0 22px; font-size: 14px; color: var(--apagado); }
+  .historia p { max-width: 54ch; }
+  .endereco { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: start; margin: 26px 0 0; padding: 20px 22px; background: var(--branco); border-radius: 22px; max-width: 520px; }
+  .endereco svg { width: 26px; height: 26px; color: var(--mar); grid-row: span 2; margin-top: 2px; }
+  .endereco p { margin: 0; font-weight: 500; color: var(--tinta); }
+  .endereco .acoes { justify-content: flex-start; margin-top: 12px; }
+  .endereco .btn { min-height: 44px; padding: 0 20px; font-size: 12px; }
+  .colecoes { list-style: none; padding: 0; margin: 30px 0 0; display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--linha); }
+  .colecoes li { padding: 14px 12px 14px 0; border-bottom: 1px solid var(--linha); }
+  .colecoes b { display: block; font-weight: 500; font-size: 18px; line-height: 1.2; color: var(--fundo); }
+  .colecoes span { font-size: 13px; color: var(--apagado); }
+  @media (min-width: 900px) { .historia .miolo { grid-template-columns: 5fr 6fr; gap: 84px; } .colecoes { grid-template-columns: repeat(4, 1fr); } }
+
+  /* ---------- vocês + depoimentos ---------- */
+  .girls { padding-top: 0; }
+  .tira { display: grid; grid-auto-flow: column; grid-auto-columns: 64%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: none; }
+  .tira::-webkit-scrollbar { display: none; }
+  .tira img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 22px; scroll-snap-align: start; background: var(--concreto); }
+  @media (min-width: 760px) { .tira { grid-auto-flow: row; grid-template-columns: repeat(var(--n, 4), 1fr); overflow: visible; } .tira img:nth-child(even) { margin-top: 30px; } }
+  .falas { display: grid; gap: 14px; margin: 44px auto 0; max-width: 1000px; }
+  @media (min-width: 760px) { .falas { grid-template-columns: repeat(3, 1fr); } }
+  .fala { margin: 0; background: var(--branco); border-radius: 22px; padding: 24px 24px 20px; }
+  .fala blockquote { margin: 0; font-size: 19px; font-weight: 500; line-height: 1.4; color: var(--fundo); }
+  .fala blockquote::before { content: "“"; display: block; font-family: var(--script); font-size: 70px; line-height: .5; color: var(--ceu); margin-bottom: 4px; }
+  .fala figcaption { margin-top: 12px; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--apagado); }
+  .girls .acoes { margin-top: 34px; justify-content: center; }
+
+  /* ---------- grupo + rodapé ---------- */
+  .vip { background: var(--mar); color: var(--agua); text-align: center; }
+  .vip h2 { color: var(--branco); }
+  .vip p { max-width: 44ch; margin: 14px auto 28px; }
+  .vip .btn { background: var(--branco); color: var(--mar); border-color: var(--branco); }
+  footer { background: var(--mar); color: var(--branco); padding: 0 0 54px; font-size: 14px; }
+  footer::before { content: ""; display: block; height: 8px; background: var(--cartela); margin-bottom: 46px; }
+  footer .miolo { display: grid; gap: 20px; justify-items: center; text-align: center; }
+  footer img { width: 190px; }
+  footer nav { display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; }
+  footer nav a { color: var(--branco); text-decoration: none; font-weight: 600; }
+  footer nav a:hover { text-decoration: underline; }
+  footer p { margin: 0; max-width: 46ch; color: var(--agua); }
+
+  /* ---------- janelas (peça e sacola) ---------- */
+  dialog { border: 0; padding: 0; color: var(--tinta); background: var(--espuma); max-width: none; max-height: none; }
+  dialog::backdrop { background: rgba(20,44,58,.5); }
+  .fechar { position: absolute; top: 12px; right: 12px; z-index: 2; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--linha); background: var(--branco); display: grid; place-items: center; color: var(--fundo); }
+  .fechar svg { width: 18px; height: 18px; }
+
+  #janela-peca { width: 100%; height: 100%; margin: 0; }
+  #janela-peca[open] { display: grid; }
+  .peca-janela { display: grid; grid-template-rows: auto 1fr; overflow-y: auto; height: 100%; }
+  .galeria { position: relative; background: var(--concreto); }
+  .trilho { display: flex; width: 100%; height: min(133.33vw, 62vh); height: min(133.33vw, 62dvh); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .trilho::-webkit-scrollbar { display: none; }
+  .trilho img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: center; }
+  .pontos { position: absolute; bottom: 12px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; }
+  .pontos button { width: 8px; height: 8px; border-radius: 50%; border: 0; padding: 0; background: rgba(255,255,255,.6); }
+  .pontos button[aria-current="true"] { background: var(--branco); width: 22px; border-radius: 4px; }
+  .seta { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 0;
+          background: rgba(255,255,255,.92); color: var(--fundo); display: grid; place-items: center;
+          box-shadow: 0 2px 12px rgba(30,66,87,.18); transition: opacity .2s, background .2s; }
+  .seta:hover { background: var(--branco); }
+  .seta svg { width: 20px; height: 20px; }
+  .seta.ant { left: 12px; }
+  .seta.prox { right: 12px; }
+  .seta:disabled { opacity: 0; pointer-events: none; }
+  .seta[hidden] { display: none; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    dialog[open] { animation: janela-abre .34s cubic-bezier(.2,.75,.25,1); }
+    dialog[open]::backdrop { animation: fundo-abre .34s ease-out; }
+    dialog.saindo { animation: janela-fecha .22s ease-in forwards; }
+    dialog.saindo::backdrop { animation: fundo-fecha .22s ease-in forwards; }
+    #janela-sacola.saindo { animation: sacola-fecha .22s ease-in forwards; }
+    @keyframes janela-abre { from { opacity: 0; transform: translateY(26px) scale(.985); } }
+    @keyframes janela-fecha { to { opacity: 0; transform: translateY(18px) scale(.985); } }
+    @keyframes sacola-fecha { to { opacity: 0; transform: translateX(40px); } }
+    @keyframes fundo-abre { from { opacity: 0; } }
+    @keyframes fundo-fecha { to { opacity: 0; } }
+    .trilho img { animation: foto-surge .5s ease-out both; }
+    @keyframes foto-surge { from { opacity: 0; } }
+  }
+  .detalhe { padding: 24px 20px 120px; }
+  .detalhe h2 { font-size: 30px; padding-right: 40px; }
+  .detalhe .colecao { font-size: 13px; color: var(--apagado); margin: 4px 0 0; }
+  .detalhe .preco { font-size: 21px; font-weight: 600; color: var(--fundo); margin: 12px 0 0; }
+  .detalhe .preco s { font-size: 16px; margin-right: 6px; }
+  .detalhe .desc { margin: 14px 0 0; }
+  .detalhe ul { margin: 12px 0 0; padding-left: 18px; color: var(--tinta); font-size: 15px; }
+  .rotulo { display: flex; justify-content: space-between; align-items: baseline; margin: 24px 0 10px; font-weight: 600; color: var(--fundo); font-size: 14px; }
+  .rotulo span { font-weight: 400; color: var(--apagado); }
+  .rotulo a { font-weight: 600; font-size: 13px; }
+  .tamanhos { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+  .tamanhos button { border: 1.5px solid var(--linha); background: var(--branco); border-radius: 14px; padding: 10px 6px; display: grid; gap: 2px; }
+  .tamanhos b { font-weight: 500; font-size: 22px; color: var(--fundo); line-height: 1.1; }
+  .tamanhos small { font-size: 12px; color: var(--apagado); }
+  .tamanhos button[aria-pressed="true"] { border-color: var(--mar); box-shadow: inset 0 0 0 1px var(--mar); }
+  .tamanhos button:disabled { cursor: default; background: var(--espuma); border-style: dashed; }
+  .tamanhos button:disabled b, .tamanhos button:disabled small { color: #A9BAC3; text-decoration: line-through; }
+  .estoque-nota { font-size: 13.5px; font-weight: 600; color: #B04A1C; margin: 10px 0 0; }
+  .estoque-nota:empty { display: none; }
+  .comprar .btn.claro { background: var(--branco); }
+  .medida-peca { font-size: 13.5px; color: var(--apagado); margin: 10px 0 0; min-height: 1.5em; }
+  .unico { font-size: 15px; margin: 0; }
+  .qtd-linha { display: flex; align-items: center; border: 1.5px solid var(--linha); border-radius: var(--raio); width: max-content; background: var(--branco); }
+  .qtd-linha button { width: 44px; height: 44px; border: 0; background: none; font-size: 20px; color: var(--fundo); }
+  .qtd-linha output { min-width: 28px; text-align: center; font-weight: 600; }
+  .comprar { position: sticky; bottom: 0; padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); background: rgba(244,248,250,.96); border-top: 1px solid var(--linha); display: grid; gap: 8px; }
+  .comprar .btn { width: 100%; }
+  .aviso { font-size: 13px; color: #A32E1E; margin: 0; min-height: 1.2em; text-align: center; }
+  .aviso:empty { display: none; }
+  @media (min-width: 900px) {
+    #janela-peca { width: min(1040px, 94vw); height: min(720px, 92vh); margin: auto; border-radius: 24px; overflow: hidden; }
+    .peca-janela { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; overflow: hidden; }
+    .galeria { height: 100%; }
+    .trilho { height: 100%; max-height: none; aspect-ratio: auto; }
+    .lado { display: grid; grid-template-rows: 1fr auto; overflow: hidden; }
+    .detalhe { overflow-y: auto; padding: 36px 34px 24px; }
+    .comprar { position: static; padding: 16px 34px 22px; }
+  }
+
+  #janela-sacola { margin: 0 0 0 auto; width: min(440px, 100%); height: 100%; }
+  #janela-sacola[open] { display: grid; grid-template-rows: auto 1fr auto; }
+  @media (prefers-reduced-motion: no-preference) { #janela-sacola[open] { animation: entrar .28s ease-out; } @keyframes entrar { from { transform: translateX(40px); opacity: 0; } } }
+  .sacola-topo { padding: 22px 20px 16px; border-bottom: 1px solid var(--linha); }
+  .sacola-topo h2 { font-size: 28px; }
+  .itens { overflow-y: auto; padding: 8px 20px; }
+  .item { display: grid; grid-template-columns: 70px 1fr auto; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--linha); align-items: center; }
+  .item img { width: 70px; height: 92px; object-fit: cover; border-radius: 12px; }
+  .item.sem-estoque img { opacity: .45; }
+  .item .falta { display: block; color: #A32E1E; font-weight: 600; font-size: 12.5px; margin-top: 2px; }
+  .item b { display: block; font-weight: 500; font-size: 17px; line-height: 1.2; color: var(--fundo); }
+  .item span { font-size: 13px; color: var(--apagado); }
+  .item .mini { display: flex; align-items: center; gap: 4px; margin-top: 6px; }
+  .item .mini button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--linha); background: var(--branco); color: var(--fundo); line-height: 1; }
+  .item .mini output { min-width: 22px; text-align: center; font-size: 14px; font-weight: 600; }
+  .item .tirar { border: 0; background: none; color: var(--apagado); font-size: 13px; text-decoration: underline; align-self: start; padding: 4px 0; }
+  .vazia { text-align: center; padding: 50px 10px; }
+  .vazia p { margin: 0 0 18px; }
+  .fechamento { padding: 16px 20px calc(18px + env(safe-area-inset-bottom)); border-top: 1px solid var(--linha); display: grid; gap: 12px; background: var(--branco); }
+  .fechamento[hidden] { display: none; }
+  .total { display: flex; justify-content: space-between; font-weight: 600; color: var(--fundo); }
+  .total-combo { margin: -6px 0 0; font-size: 13px; color: var(--mar); }
+  .total-combo:empty { display: none; }
+  .campo { display: grid; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--fundo); }
+  .campo input { height: 48px; border: 1.5px solid var(--linha); border-radius: 12px; padding: 0 14px; font-family: inherit; font-size: 16px; font-weight: 400; color: var(--tinta); background: var(--espuma); }
+  .entrega { display: grid; gap: 8px; border: 0; padding: 0; margin: 0; }
+  .entrega legend { font-size: 13.5px; font-weight: 600; color: var(--fundo); margin-bottom: 6px; }
+  .entrega label { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-items: start; border: 1.5px solid var(--linha); border-radius: 12px; padding: 10px 12px; font-size: 14px; cursor: pointer; }
+  .entrega label:has(input:checked) { border-color: var(--mar); background: var(--espuma); }
+  .entrega input { margin: 4px 0 0; accent-color: var(--mar); grid-row: span 2; }
+  .entrega small { color: var(--apagado); font-size: 12.5px; }
+  .nota-canal { margin: 0; font-size: 12.5px; color: var(--apagado); text-align: center; }
+
+  .recado { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 140%); z-index: 50; display: flex; align-items: center; gap: 14px;
+            background: var(--fundo); color: var(--branco); padding: 10px 10px 10px 20px; border-radius: var(--raio); font-size: 14px; font-weight: 500; transition: transform .3s, visibility .3s; white-space: nowrap; visibility: hidden; }
+  .recado.ver { transform: translate(-50%, 0); visibility: visible; }
+  .recado button { border: 0; border-radius: var(--raio); background: var(--branco); color: var(--fundo); font-weight: 600; padding: 8px 14px; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<div class="aviso-topo">Tube top: 1 por R$ 49,90 · <b>3 por R$ 129,90</b></div>
+<header class="topo" id="topo">
+  <div class="miolo">
+    <a class="marca" href="#inicio" aria-label="Ella G, início">
+      <img src="img/logo-azul.png" alt="Ella G · Moda praia" width="80" height="48">
+    </a>
+    <nav class="menu" aria-label="Seções">
+      <a href="#colecao">Coleção</a>
+      <a href="#entregas">Entregas e trocas</a>
+      <a href="#historia">A Ella G</a>
+    </nav>
+    <button class="botao-sacola" id="abrir-sacola" aria-label="Abrir sacola">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-1 11.2a1 1 0 0 1-1 .8H6a1 1 0 0 1-1-.8z"/><path class="alca" stroke-width="1.9" d="M8.5 11.5V7a3.5 3.5 0 0 1 7 0v4.5"/></svg>
+      Sacola <span class="qtd" id="qtd-sacola"></span>
+    </button>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="abertura" style="padding:0">
+    <div class="miolo">
+      <div class="vitrine-inicio">
+        <div class="foto"><img id="inicio-foto" src="img/abertura.jpg" alt="Cliente na praia com o biquíni amarelo tomara que caia da Ella G" fetchpriority="high"></div>
+        <div class="pilha" aria-hidden="true">
+          <i style="--c:#E0367A;--n:1"></i><i style="--c:#F27420;--n:3"></i><i style="--c:#F5C842;--n:2"></i><i style="--c:#1F8A55;--n:4"></i><i style="--c:#9ED0EC;--n:2"></i><i style="--c:#1F4FD1;--n:3"></i><i style="--c:#5E3326;--n:1"></i>
+        </div>
+        <p class="selo-preco"><small>Tube top</small><b>3 por R$ 129,90</b><span>monte o seu</span></p>
+      </div>
+      <div class="texto">
+        <span class="sobre">Moda praia</span>
+        <h1 id="inicio-titulo">Biquíni bom e bonito, em todas as cores do verão.</h1>
+        <p id="inicio-texto">Cortininha, tomara que caia, top com aro e tube top em dezenas de cores. Escolha a peça, a cor e o tamanho, e feche o pedido com a gente no Direct.</p>
+        <div class="acoes">
+          <a class="btn" href="#colecao">Ver a coleção</a>
+          <a class="btn claro" data-whats href="#">
+            <svg data-icone-whats viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>
+            <span>Falar no <span data-canal>WhatsApp</span></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="faixa">
+    <ul class="miolo">
+      <li>Biquínis em dezenas de cores</li>
+      <li>Tube tops e macaquinhos</li>
+      <li>Pedido pelo <span data-canal>WhatsApp</span></li>
+    </ul>
+  </div>
+
+  <section class="destaque" id="destaque" aria-labelledby="dst-titulo">
+    <div class="miolo">
+      <div class="vitrine"><img id="dst-foto" src="img/pecas/tube-rosa-2.jpg" alt=""></div>
+      <div class="info">
+        <span class="sobre">Peça em destaque</span>
+        <h2 id="dst-titulo">Pause a tela e descubra a sua cor</h2>
+        <p id="dst-texto">Toque numa cor pra ver como fica.</p>
+        <p class="preco-dst preco" id="dst-preco"></p>
+        <div class="paleta" id="dst-paleta" role="group" aria-label="Cores"></div>
+        <p class="nome-cor" id="dst-cor" aria-live="polite"></p>
+        <button class="btn" id="dst-escolher">Quero essa cor</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="colecao" aria-labelledby="colecao-titulo">
+    <div class="miolo">
+      <div class="cabeca">
+        <h2 id="colecao-titulo">A <em>coleção</em></h2>
+        <p class="sub">Toque na peça para ver as fotos, escolher a cor e o tamanho.</p>
+      </div>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo"></div>
+      <div class="grade" id="grade"></div>
+    </div>
+  </section>
+
+  <section id="medidas" aria-labelledby="medidas-titulo" style="padding-top:24px">
+    <div class="miolo">
+      <div class="cabeca">
+        <h2 id="medidas-titulo">Guia de tamanhos</h2>
+        <p class="sub">O número que cada tamanho veste.</p>
+      </div>
+      <div class="medidas" id="tabela-medidas"></div>
+      <p class="dica">Ficou entre dois tamanhos? Chama a gente no <span data-canal>WhatsApp</span> que a gente te ajuda a <b>escolher o seu</b>.</p>
+    </div>
+  </section>
+
+  <section class="infos" id="entregas" aria-labelledby="entregas-titulo">
+    <div class="miolo">
+      <div class="cabeca"><h2 id="entregas-titulo">Entregas e trocas</h2></div>
+      <div class="duas">
+        <article class="cartao" style="--c:#F5C842">
+          <h3>Como comprar</h3>
+          <p id="ent-app">Monte a sacola aqui e mande o pedido. A gente confirma tudo com você.</p>
+        </article>
+        <article class="cartao" style="--c:#9ED0EC">
+          <h3>Todo o Brasil</h3>
+          <p id="ent-correios">Enviamos para todo o Brasil. Informe o CEP no pedido e mandamos o valor do frete.</p>
+        </article>
+        <article class="cartao" id="cartao-encomenda" style="--c:#1F8A55">
+          <h3>Experimente</h3>
+          <p id="ent-encomenda"></p>
+        </article>
+        <article class="cartao" style="--c:#E0367A">
+          <h3>Trocas</h3>
+          <ul id="ent-trocas">
+            <li>Combine a troca com a gente antes.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="historia" id="historia" aria-labelledby="historia-titulo">
+    <div class="miolo">
+      <figure><img src="img/sacola.jpg" alt="A sacola branca da Ella G, com alça azul, na mão de uma cliente" loading="lazy"><figcaption>A sacola que vocês postam</figcaption></figure>
+      <div>
+        <span class="sobre" id="historia-titulo">A Ella G</span>
+        <blockquote>“Cada modelo num montão de cores. É só escolher a sua.”</blockquote>
+        <p class="assina">Ella G · Moda praia</p>
+        <p>A Ella G é moda praia pra quem gosta de cor. Tem cortininha, tomara que caia franzido, top com aro, crochê e estampa exclusiva, cada modelo em um montão de cores, além dos tube tops e dos macaquinhos pro treino. E cada compra sai na sacola branca de alça azul que aparece toda semana nos stories de vocês.</p>
+        <div class="endereco" id="endereco">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <p id="endereco-texto"></p>
+          <div class="acoes"><a class="btn claro" id="link-mapa" href="#" target="_blank" rel="noopener">Como chegar</a></div>
+        </div>
+        <ol class="colecoes" id="colecoes" aria-label="Linha do tempo"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="girls" aria-labelledby="girls-titulo">
+    <div class="miolo">
+      <div class="cabeca">
+        <h2 id="girls-titulo"><em>Vocês</em> de Ella G</h2>
+        <p class="sub">Quem já foi pra praia, pro treino e pro rolê com a gente.</p>
+      </div>
+      <div class="tira" id="tira"></div>
+      <div class="falas" id="falas"></div>
+      <div class="acoes"><a class="btn claro" id="link-insta" href="#" target="_blank" rel="noopener">Seguir @useellag</a></div>
+    </div>
+  </section>
+
+  <section class="vip" aria-labelledby="vip-titulo">
+    <div class="miolo">
+      <h2 id="vip-titulo" class="orn">Grupo da Ella G</h2>
+      <p>O grupo da loja no WhatsApp: novidades, reposições e promoções chegam lá primeiro.</p>
+      <a class="btn" id="link-vip" href="#" target="_blank" rel="noopener">Entrar no grupo</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="miolo">
+    <img src="img/logo-branco.png" alt="Ella G · Moda praia" width="190" height="115">
+    <nav aria-label="Contato">
+      <a data-whats href="#"><span data-canal>WhatsApp</span></a>
+      <a id="link-insta-rodape" href="#" target="_blank" rel="noopener">Instagram</a>
+      <a href="#entregas">Entregas e trocas</a>
+    </nav>
+    <p id="rodape-endereco">Moda praia. Enviamos para todo o Brasil.</p>
+  </div>
+</footer>
+
+<!-- janela da peça -->
+<dialog id="janela-peca" aria-labelledby="peca-nome">
+  <button class="fechar" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="peca-janela">
+    <div class="galeria">
+      <div class="trilho" id="trilho"></div>
+      <button class="seta ant" id="foto-ant" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="seta prox" id="foto-prox" aria-label="Próxima foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="pontos" id="pontos"></div>
+    </div>
+    <div class="lado">
+      <div class="detalhe">
+        <h2 id="peca-nome"></h2>
+        <p class="colecao" id="peca-colecao"></p>
+        <p class="preco" id="peca-preco"></p>
+        <p class="desc" id="peca-desc"></p>
+        <ul id="peca-detalhes"></ul>
+        <div class="rotulo"><span id="rotulo-cor-titulo" style="color:var(--cobre);font-weight:700">Cor</span><span id="peca-cor-nome"></span></div>
+        <div class="paleta" id="peca-cores" role="group" aria-label="Cor"></div>
+        <div class="rotulo"><span style="color:var(--cobre);font-weight:700">Tamanho</span><a href="#medidas" data-fechar id="link-guia">Guia de tamanhos</a></div>
+        <div id="peca-tamanhos"></div>
+        <p class="medida-peca" id="peca-medida"></p>
+        <p class="estoque-nota" id="peca-estoque" aria-live="polite"></p>
+        <div id="campo-qtd">
+        <div class="rotulo"><span style="color:var(--cobre);font-weight:700">Quantidade</span></div>
+        <div class="qtd-linha">
+          <button id="menos" aria-label="Diminuir quantidade">−</button>
+          <output id="qtd">1</output>
+          <button id="mais" aria-label="Aumentar quantidade">+</button>
+        </div>
+        </div>
+      </div>
+      <div class="comprar">
+        <p class="aviso" id="aviso" role="alert"></p>
+        <button class="btn" id="adicionar">Adicionar à sacola</button>
+        <a class="btn claro" id="avise" href="#" target="_blank" rel="noopener" hidden>Avise quando chegar</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- sacola -->
+<dialog id="janela-sacola" aria-labelledby="sacola-titulo">
+  <button class="fechar" data-fechar aria-label="Fechar sacola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="sacola-topo"><h2 id="sacola-titulo">Sua sacola</h2></div>
+  <div class="itens" id="itens"></div>
+  <form class="fechamento" id="fechamento" hidden>
+    <div class="total" id="total"></div>
+    <p class="total-combo" id="total-combo" aria-live="polite"></p>
+    <label class="campo">Seu nome
+      <input id="nome" name="nome" autocomplete="name" required>
+    </label>
+    <fieldset class="entrega">
+      <legend>Como você quer receber?</legend>
+      <label><input type="radio" name="entrega" value="local" checked> Combinar a entrega <small>Retirada ou entrega: a gente combina com você.</small></label>
+      <label><input type="radio" name="entrega" value="correios"> Envio pelos Correios <small>Todo o Brasil. O frete é calculado pelo CEP.</small></label>
+    </fieldset>
+    <label class="campo" id="campo-cep" hidden>CEP
+      <input id="cep" name="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9">
+    </label>
+    <p class="aviso" id="erro-sacola" role="alert"></p>
+    <button class="btn" type="submit"><span>Enviar pedido pelo <span data-canal>WhatsApp</span></span></button>
+    <p class="nota-canal" id="nota-canal" hidden>O pedido é copiado. É só colar na conversa do Instagram.</p>
+  </form>
+</dialog>
+
+<div class="recado" id="recado" role="status"><span id="recado-texto"></span><button id="recado-ver">Ver sacola</button></div>
+
+<script src="supabase-config.js"></script>
+<script src="loja.js"></script>
+<script>
+function iniciaLoja() {
+  "use strict";
+  const L = window.LOJA;
+  const anim = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const reais = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const idOk = s => /^[a-z0-9-]+$/.test(s);
+  const plural = (n, um, varios) => n + " " + (n === 1 ? um : varios);
+  const corDe = k => {
+    const c = (L.cores || {})[k] || { nome: k, hex: "#ccc" };
+    return /^#[0-9a-f]{3,8}$/i.test(c.hex) ? c : { nome: c.nome, hex: "#ccc" };
+  };
+  L.tamanhos = L.tamanhos && L.tamanhos.length ? L.tamanhos : ["PP", "P", "M", "G", "GG"];
+  L.medidas = L.medidas || [];
+  L.categorias = L.categorias || [];
+
+  /* ---------- peças: só entram as que têm foto e não estão escondidas no painel ---------- */
+  const porId = {};
+  const pecas = (L.produtos || []).filter(p => {
+    const f = p.fotos = p.fotos || {};
+    // a primeira cor é a principal; a ordem vem de ordemCores porque o banco embaralha as chaves
+    const ordem = [...(p.ordemCores || []), ...Object.keys(f)].filter((k, i, l) => l.indexOf(k) === i);
+    p.cores = ordem.filter(k => {
+      if (typeof f[k] === "string") f[k] = [f[k]];
+      return idOk(k) && f[k] && f[k].length;
+    });
+    if (p.oculto || !idOk(p.id) || !p.cores.length) return false;
+    if (typeof p.promo === "number" && typeof p.preco === "number" && p.promo > 0 && p.promo < p.preco) { p.precoDe = p.preco; p.preco = p.promo; }
+    porId[p.id] = p;
+    return true;
+  });
+  const tamsDe = p => (p.tamanhos && p.tamanhos.length ? p.tamanhos : L.tamanhos);
+  const unico = p => tamsDe(p).length === 1 && tamsDe(p)[0] === "Único";
+  const temCombo = p => !!(p.combo && p.combo.qtd > 1 && p.combo.preco > 0 && p.preco != null);
+  const precoHtml = p => p.preco == null ? (temWhats ? "Preço no WhatsApp" : "Preço no Direct")
+    : (p.precoDe ? `<s>${reais(p.precoDe)}</s>${reais(p.preco)}` : reais(p.preco))
+      + (temCombo(p) ? `<span class="combo">${p.combo.qtd} por ${reais(p.combo.preco)}</span>` : "");
+  // a cada combo.qtd unidades da mesma peça (cores e tamanhos misturados), cobra o preço do combo
+  const subtotal = (p, n) => temCombo(p) ? Math.floor(n / p.combo.qtd) * p.combo.preco + (n % p.combo.qtd) * p.preco : p.preco * n;
+  const tamTexto = t => t === "Único" ? "tamanho único" : "tam. " + t;
+
+  /* ---------- estoque ----------
+     Peça com estoque contado no painel: só dá pra escolher o que tem.
+     Peça ainda sem contagem, ou banco fora do ar: aparece disponível. */
+  const DB = (window.SUPABASE && window.SUPABASE.url && window.SUPABASE.key && window.SUPABASE.loja) ? window.SUPABASE : null;
+  const MAX = 20;   // limite de uma peça por pedido
+  let EST = {};
+  function poeEstoque(linhas) {
+    EST = {};
+    (linhas || []).forEach(l => { (EST[l.peca] = EST[l.peca] || {})[l.cor + "|" + l.tam] = l.qtd; });
+  }
+  poeEstoque(window.ESTOQUE);
+  const controla = p => !!EST[p.id];
+  const tem = (p, k, t) => controla(p) ? (EST[p.id][k + "|" + t] || 0) : MAX;
+  const temCor = (p, k) => tamsDe(p).some(t => tem(p, k, t) > 0);
+  const esgotada = p => !p.cores.some(k => temCor(p, k));
+  const coresVivas = p => p.cores.filter(k => temCor(p, k));
+  const corInicial = (p, k) => (k && p.cores.includes(k) && (temCor(p, k) || esgotada(p))) ? k : (coresVivas(p)[0] || p.cores[0]);
+  // relê o estoque (no máximo a cada 15 s) pra sacola e peça não venderem o que já acabou
+  let lidoEm = Date.now();
+  function recarregaEstoque(forca) {
+    if (!DB || (!forca && Date.now() - lidoEm < 15000)) return Promise.resolve(false);
+    lidoEm = Date.now();
+    return fetch(DB.url.replace(/\/+$/, "") + "/rest/v1/estoque?loja=eq." + encodeURIComponent(DB.loja) + "&select=peca,cor,tam,qtd", { headers: { apikey: DB.key } })
+      .then(r => r.ok ? r.json() : null)
+      .then(j => { if (!j) return false; poeEstoque(j); return true; })
+      .catch(() => false);
+  }
+
+  /* ---------- links e textos que vêm do painel ---------- */
+  const whats = txt => {
+    const n = String(L.whatsapp || "").replace(/\D/g, "");
+    if (!n) return `https://ig.me/m/${L.instagram}`;
+    return `https://wa.me/${n}${txt ? "?text=" + encodeURIComponent(txt) : ""}`;
+  };
+  // sem WhatsApp cadastrado, os botões levam pro Direct do Instagram
+  const temWhats = !!String(L.whatsapp || "").replace(/\D/g, "");
+  if (!temWhats) {
+    $$("[data-canal]").forEach(s => { s.textContent = "Direct"; });
+    $$("[data-icone-whats]").forEach(s => s.remove());
+    $("#nota-canal").hidden = false;
+  }
+  $$("[data-whats]").forEach(a => { a.href = whats("Oi! Vim pelo site da Ella G."); a.target = "_blank"; a.rel = "noopener"; });
+  $("#link-insta").href = $("#link-insta-rodape").href = `https://www.instagram.com/${L.instagram}/`;
+  $("#link-insta").textContent = "Seguir @" + L.instagram;
+  if (L.grupoVip) $("#link-vip").href = L.grupoVip; else $(".vip").remove();
+
+  /* endereço da loja física: some se o campo ficar vazio; o link do mapa é opcional */
+  const endereco = String(L.endereco || "").trim();
+  if (endereco) {
+    $("#endereco-texto").textContent = endereco;
+    $("#rodape-endereco").textContent = endereco.replace(/\s*·\s*/g, ", ") + ". Enviamos para todo o Brasil.";
+    const mapa = String(L.mapa || "").trim();
+    if (/^https:\/\//.test(mapa)) $("#link-mapa").href = mapa;
+    else $("#link-mapa").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(endereco.replace(/\s*·\s*/g, ", "));
+  } else $("#endereco").remove();
+  addEventListener("scroll", () => $("#topo").classList.toggle("rolou", scrollY > 40), { passive: true });
+
+  const ini = L.inicio || {};
+  if (ini.titulo) $("#inicio-titulo").textContent = ini.titulo;
+  if (ini.texto) $("#inicio-texto").textContent = ini.texto;
+  if (ini.foto) $("#inicio-foto").src = ini.foto;
+
+  const ent = L.entregas || {};
+  if (ent.app) $("#ent-app").textContent = ent.app;
+  if (ent.correios) $("#ent-correios").textContent = ent.correios;
+  if (ent.encomenda) $("#ent-encomenda").textContent = ent.encomenda; else $("#cartao-encomenda").remove();
+  if (ent.trocas && ent.trocas.length) $("#ent-trocas").innerHTML = ent.trocas.map(t => `<li>${esc(t)}</li>`).join("");
+  if (L.colecoes) {
+    if (L.colecoes.length) $("#colecoes").innerHTML = L.colecoes.map(c => `<li><b>${esc(c.nome)}</b><span>${esc(c.quando)}</span></li>`).join("");
+    else $("#colecoes").remove();
+  }
+
+  /* ---------- peça em destaque ---------- */
+  const dst = L.destaque || {};
+  const pd = porId[dst.peca];
+  let dCor = null;
+  function pintarDestaque() {
+    const cs = coresVivas(pd);
+    $("#dst-paleta").innerHTML = cs.length > 1 ? cs.map(c =>
+      `<button style="--c:${corDe(c).hex}" aria-label="${esc(corDe(c).nome)}" aria-pressed="${c === dCor}" data-cor="${c}"></button>`).join("") : "";
+    $("#dst-cor").textContent = corDe(dCor).nome;
+    const img = $("#dst-foto"), nova = new Image();
+    img.style.opacity = 0;
+    nova.src = pd.fotos[dCor][0];
+    nova.onload = nova.onerror = () => { img.src = nova.src; img.alt = `${pd.nome} ${corDe(dCor).nome}`; img.style.opacity = 1; };
+  }
+  if (pd && !esgotada(pd)) {
+    dCor = corInicial(pd);
+    if (dst.titulo) $("#dst-titulo").textContent = dst.titulo;
+    if (dst.texto) $("#dst-texto").textContent = dst.texto;
+    $("#dst-preco").innerHTML = precoHtml(pd);
+    $("#dst-paleta").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { dCor = b.dataset.cor; pintarDestaque(); } });
+    $("#dst-escolher").addEventListener("click", () => abrirPeca(pd.id, dCor));
+    pintarDestaque();
+  } else $("#destaque").remove();
+
+  /* ---------- catálogo ---------- */
+  let filtro = "todos";
+  const vivas = () => pecas.filter(p => !esgotada(p));   // peça esgotada some; volta quando a loja lança estoque
+  function pintarFiltros() {
+    const vs = vivas();
+    const cats = [{ id: "todos", nome: "Tudo" }, ...L.categorias.filter(c => vs.some(p => p.categoria === c.id))];
+    if (!cats.some(c => c.id === filtro)) filtro = "todos";
+    $("#filtros").innerHTML = cats.length > 2 ? cats.map(c => `<button data-cat="${esc(c.id)}" aria-pressed="${c.id === filtro}">${esc(c.nome)}</button>`).join("") : "";
+  }
+  $("#filtros").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { filtro = b.dataset.cat; pintarFiltros(); pintarGrade(); } });
+
+  function tamanhosCartao(p) {
+    if (unico(p)) return "Tamanho único";
+    const ts = tamsDe(p);
+    return ts.length > 2 ? `${ts[0]} ao ${ts[ts.length - 1]}` : ts.join(" e ");
+  }
+  function pintarGrade() {
+    const lista = vivas().filter(p => filtro === "todos" || p.categoria === filtro);
+    if (!lista.length) {
+      $("#grade").innerHTML = `<p class="sub" style="grid-column:1/-1;text-align:center">As peças esgotaram, mas tem novidade chegando. <a href="${esc(whats("Oi! Vi que as peças esgotaram. Quando chega novidade?"))}" target="_blank" rel="noopener">Fale com a gente no ${temWhats ? "WhatsApp" : "Direct"}</a>.</p>`;
+      return;
+    }
+    $("#grade").innerHTML = lista.map(p => {
+      const cs = coresVivas(p), c0 = corInicial(p);
+      const selo = p.precoDe ? `<span class="selo off">-${Math.round((1 - p.preco / p.precoDe) * 100)}%</span>` : p.novo ? `<span class="selo">Novidade</span>` : "";
+      return `<article class="peca" data-id="${p.id}">
+        <button class="capa" data-abrir="${c0}" aria-label="Ver ${esc(p.nome)}">${selo}
+          <img src="${esc(p.fotos[c0][0])}" alt="${esc(p.nome)} ${esc(corDe(c0).nome)}" loading="lazy">
+        </button>
+        <h3><button data-abrir="${c0}">${esc(p.nome)}</button></h3>
+        ${cs.length > 1 ? `<div class="bolinhas" role="group" aria-label="${esc(p.rotuloCor || "Cores")} de ${esc(p.nome)}">${cs.map(c =>
+          `<button style="--c:${corDe(c).hex}" data-cor="${c}" aria-pressed="${c === c0}" aria-label="${esc(corDe(c).nome)}" title="${esc(corDe(c).nome)}"></button>`).join("")}</div>` : ""}
+        <div class="linha"><span class="preco">${precoHtml(p)}</span><span>${tamanhosCartao(p)}</span></div>
+      </article>`;
+    }).join("");
+  }
+  $("#grade").addEventListener("click", e => {
+    const card = e.target.closest(".peca"); if (!card) return;
+    const p = porId[card.dataset.id];
+    const bol = e.target.closest(".bolinhas button");
+    if (bol) {   // troca a foto do cartão
+      card.querySelectorAll(".bolinhas button").forEach(b => b.setAttribute("aria-pressed", b === bol));
+      const img = card.querySelector(".capa img");
+      img.src = p.fotos[bol.dataset.cor][0]; img.alt = `${p.nome} ${corDe(bol.dataset.cor).nome}`;
+      card.querySelectorAll("[data-abrir]").forEach(b => b.dataset.abrir = bol.dataset.cor);
+      return;
+    }
+    const ab = e.target.closest("[data-abrir]");
+    if (ab) abrirPeca(p.id, ab.dataset.abrir);
+  });
+  function pintarCatalogo() { pintarFiltros(); pintarGrade(); }
+  pintarCatalogo();
+
+  /* ---------- guia de tamanhos e looks do Instagram ----------
+     Com busto, cintura ou quadril preenchidos no painel, vira tabela; só com a numeração, um quadradinho por tamanho. */
+  const comCm = L.medidas.some(m => m.busto || m.cintura || m.quadril);
+  $("#tabela-medidas").classList.toggle("cm", comCm);
+  $("#tabela-medidas").innerHTML = L.medidas.map(m => comCm ? `
+    <article class="cartao medida">
+      <div class="letra"><b>${esc(m.tam)}</b>${m.veste ? `<span>veste ${esc(m.veste)}</span>` : ""}</div>
+      <dl>${[["Busto", m.busto], ["Cintura", m.cintura], ["Quadril", m.quadril]].filter(c => c[1]).map(c =>
+        `<div><dt>${c[0]}</dt><dd>${esc(c[1])} cm</dd></div>`).join("")}</dl>
+    </article>` : `
+    <div class="cartao tam"><b>${esc(m.tam)}</b>${m.veste ? `<span>veste <strong>${esc(m.veste)}</strong></span>` : ""}</div>`).join("");
+  if (!L.medidas.length) { $("#medidas").remove(); $$('.menu a[href="#medidas"]').forEach(a => a.remove()); }
+  const girls = (L.girls || []).filter(Boolean);
+  const falas = (L.depoimentos || []).filter(d => d && String(d.texto || "").trim());
+  if (girls.length) {
+    $("#tira").innerHTML = girls.map(f => `<img src="${esc(f)}" alt="Cliente usando Ella G" loading="lazy">`).join("");
+    $("#tira").style.setProperty("--n", Math.min(girls.length, 5));
+  } else $("#tira").remove();
+  if (falas.length) $("#falas").innerHTML = falas.map(d => `<figure class="fala"><blockquote>${esc(d.texto)}</blockquote>${d.quem ? `<figcaption>${esc(d.quem)}</figcaption>` : ""}</figure>`).join("");
+  else $("#falas").remove();
+  if (!girls.length && !falas.length) $(".girls").remove();
+  const veste = Object.fromEntries(L.medidas.filter(m => m.veste).map(m => [m.tam, "veste " + m.veste]));
+
+  /* ---------- janela da peça ---------- */
+  const jp = $("#janela-peca");
+  const est = { p: null, cor: null, tam: null, qtd: 1 };
+
+  function abrirPeca(id, cor) {
+    const p = porId[id]; if (!p) return;
+    Object.assign(est, { p, cor: corInicial(p, cor), tam: null, qtd: 1 });
+    $("#peca-nome").textContent = p.nome;
+    $("#peca-colecao").textContent = p.colecao ? `Coleção ${p.colecao}` : "";
+    $("#peca-preco").innerHTML = precoHtml(p);
+    $("#peca-desc").textContent = p.descricao || "";
+    $("#peca-detalhes").innerHTML = (p.detalhes || []).map(d => `<li>${esc(d)}</li>`).join("");
+    $("#rotulo-cor-titulo").textContent = p.rotuloCor || "Cor";
+    $("#link-guia").hidden = !!p.medidasPeca || unico(p) || !L.medidas.length;
+    $("#aviso").textContent = "";
+    pintarGaleria(); pintarOpcoes();
+    clearTimeout(jp._fechando); jp.classList.remove("saindo");
+    if (!jp.open) jp.showModal();
+    $("#trilho").scrollLeft = 0;
+    marcarFoto();
+    recarregaEstoque().then(mudou => { if (mudou && jp.open && est.p === p) pintarOpcoes(); });
+  }
+  function pintarGaleria() {
+    const { p, cor } = est, fotos = p.fotos[cor];
+    $("#trilho").innerHTML = fotos.map((f, i) => `<img src="${esc(f)}" alt="${esc(p.nome)} ${esc(corDe(cor).nome)}, foto ${i + 1}">`).join("");
+    $("#pontos").innerHTML = fotos.length > 1 ? fotos.map((_, i) => `<button data-i="${i}" aria-label="Foto ${i + 1}" aria-current="${i === 0}"></button>`).join("") : "";
+  }
+  // quanto ainda dá pra pôr na sacola: o estoque menos o que já está nela
+  const naSacola = (p, k, t) => { const i = sacola.find(i => i.id === p.id && i.cor === k && i.tam === t); return i ? i.qtd : 0; };
+  const livre = (p, k, t) => Math.max(0, Math.min(MAX, tem(p, k, t)) - naSacola(p, k, t));
+  function pintarOpcoes() {
+    const { p, cor } = est, tams = tamsDe(p), corTem = temCor(p, cor);
+    // tamanho escolhido que não tem nesta cor deixa de valer; com um tamanho só, já vem escolhido
+    if (est.tam && tem(p, cor, est.tam) < 1) est.tam = null;
+    if (!est.tam && tams.length === 1 && tem(p, cor, tams[0]) > 0) est.tam = tams[0];
+
+    $("#peca-cor-nome").textContent = corDe(cor).nome + (corTem ? "" : " (esgotada)");
+    const cs = esgotada(p) ? p.cores : coresVivas(p);
+    $("#peca-cores").innerHTML = cs.length > 1 ? cs.map(c => {
+      const sem = !temCor(p, c);
+      return `<button class="${sem ? "sem" : ""}" style="--c:${corDe(c).hex}" data-cor="${c}" aria-pressed="${c === cor}" aria-label="${esc(corDe(c).nome)}${sem ? ", esgotada" : ""}"></button>`;
+    }).join("") : "";
+
+    if (unico(p)) {
+      $("#peca-tamanhos").innerHTML = `<p class="unico">${esc(p.notaTamanho || "Tamanho único")}</p>`;
+      $("#peca-medida").textContent = "";
+    } else {
+      $("#peca-tamanhos").innerHTML = `<div class="tamanhos" role="group" aria-label="Tamanho">${tams.map(t => {
+        const sem = tem(p, cor, t) < 1;
+        return `<button data-tam="${esc(t)}" aria-pressed="${t === est.tam}"${sem ? " disabled" : ""} aria-label="${esc(t)}${sem ? ", esgotado" : ""}"><b>${esc(t)}</b><small>${p.medidasPeca ? "" : esc(veste[t] || "")}</small></button>`;
+      }).join("")}</div>`;
+      $("#peca-medida").textContent = p.medidasPeca
+        ? (est.tam ? (p.medidasPeca[est.tam] || "") : "Escolha um tamanho para ver as medidas da peça.")
+        : (p.notaTamanho || "");
+    }
+
+    const max = est.tam ? livre(p, cor, est.tam) : MAX;
+    est.qtd = Math.max(1, Math.min(est.qtd, max || 1));
+    $("#qtd").textContent = est.qtd;
+    $("#mais").disabled = est.qtd >= max;
+    $("#menos").disabled = est.qtd <= 1;
+
+    let nota = "";
+    if (!corTem) nota = esgotada(p) ? "Esta peça esgotou." : "Esgotou nesta cor. Veja as outras cores.";
+    else if (est.tam && controla(p)) {
+      const n = tem(p, cor, est.tam), ja = naSacola(p, cor, est.tam);
+      if (ja && !max) nota = (n === 1 ? "A única unidade" : `As ${n} unidades`) + ` deste tamanho já ${n === 1 ? "está" : "estão"} na sua sacola.`;
+      else if (n <= 3) nota = n === 1 ? "Última unidade neste tamanho." : `Últimas ${n} unidades neste tamanho.`;
+    }
+    $("#peca-estoque").textContent = nota;
+    $("#campo-qtd").hidden = !corTem;
+    $("#adicionar").hidden = !corTem;
+    $("#adicionar").disabled = !!est.tam && !max;
+    $("#avise").hidden = corTem;
+    $("#avise").href = whats(`Oi! Quero saber quando o ${p.nome} na ${(p.rotuloCor || "cor").toLowerCase()} ${corDe(cor).nome} volta a ter.`);
+  }
+  $("#peca-cores").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    est.cor = b.dataset.cor; pintarGaleria(); pintarOpcoes(); $("#trilho").scrollLeft = 0; marcarFoto();
+  });
+  $("#peca-tamanhos").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b || b.disabled) return;
+    est.tam = b.dataset.tam; $("#aviso").textContent = ""; pintarOpcoes();
+  });
+  $("#menos").onclick = () => { if (est.qtd > 1) { est.qtd--; pintarOpcoes(); } };
+  $("#mais").onclick = () => { const m = est.tam ? livre(est.p, est.cor, est.tam) : MAX; if (est.qtd < m) { est.qtd++; pintarOpcoes(); } };
+
+  /* galeria: setas, pontinhos, arrastar e teclado */
+  const trilho = $("#trilho");
+  const fotoAtual = () => Math.round(trilho.scrollLeft / (trilho.clientWidth || 1));
+  function irFoto(i) {
+    const n = trilho.children.length;
+    trilho.scrollTo({ left: trilho.clientWidth * Math.max(0, Math.min(n - 1, i)), behavior: anim ? "smooth" : "auto" });
+  }
+  function marcarFoto() {
+    const n = trilho.children.length, i = fotoAtual();
+    $("#foto-ant").hidden = $("#foto-prox").hidden = n < 2;
+    $("#foto-ant").disabled = i <= 0;
+    $("#foto-prox").disabled = i >= n - 1;
+    $$("#pontos button").forEach((b, j) => b.setAttribute("aria-current", i === j));
+  }
+  $("#foto-ant").onclick = () => irFoto(fotoAtual() - 1);
+  $("#foto-prox").onclick = () => irFoto(fotoAtual() + 1);
+  $("#pontos").addEventListener("click", e => { const b = e.target.closest("button"); if (b) irFoto(+b.dataset.i); });
+  trilho.addEventListener("scroll", marcarFoto, { passive: true });
+  jp.addEventListener("keydown", e => {
+    if (e.target.matches("input, textarea")) return;
+    if (e.key === "ArrowLeft") { e.preventDefault(); irFoto(fotoAtual() - 1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); irFoto(fotoAtual() + 1); }
+  });
+
+  $("#adicionar").onclick = () => {
+    if (!est.tam) { $("#aviso").textContent = "Escolha o tamanho para continuar."; return; }
+    const cabe = livre(est.p, est.cor, est.tam);
+    if (cabe < 1) { pintarOpcoes(); return; }
+    adicionar(est.p.id, est.cor, est.tam, Math.min(est.qtd, cabe));
+    fechar(jp);
+    recado(`${est.p.nome} na sacola`);
+  };
+
+  /* fechar janelas com a animação de saída: botão, link do guia, clique fora e Esc */
+  function fechar(d) {
+    if (!d.open || d.classList.contains("saindo")) return;
+    if (!anim) { d.close(); return; }
+    d.classList.add("saindo");
+    d._fechando = setTimeout(() => { d.classList.remove("saindo"); d.close(); }, 210);
+  }
+  $$("dialog").forEach(d => {
+    d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-fechar]")) fechar(d); });
+    d.addEventListener("cancel", e => { e.preventDefault(); fechar(d); });
+  });
+
+  /* ---------- sacola ---------- */
+  const CHAVE = "ellag-sacola";
+  let sacola = [];
+  try { sacola = JSON.parse(localStorage.getItem(CHAVE)) || []; } catch (e) {}
+  sacola = sacola.filter(i => porId[i.id] && porId[i.id].cores.includes(i.cor) && tamsDe(porId[i.id]).includes(i.tam) && i.qtd > 0);
+  // o que tem de cada item agora (no máximo 20); 0 = esgotou desde que entrou na sacola
+  const temItem = i => Math.min(MAX, tem(porId[i.id], i.cor, i.tam));
+  // se o estoque baixou, a quantidade da sacola desce junto e a pessoa é avisada
+  function ajustaSacola() {
+    let mudou = false;
+    sacola.forEach(i => { const t = temItem(i); if (t > 0 && i.qtd > t) { i.qtd = t; i.ajustou = true; mudou = true; } });
+    if (mudou) guardar();
+  }
+  function guardar() {
+    try { localStorage.setItem(CHAVE, JSON.stringify(sacola.map(({ id, cor, tam, qtd }) => ({ id, cor, tam, qtd })))); } catch (e) {}
+    pintarSacola();
+  }
+  function adicionar(id, cor, tam, qtd) {
+    const it = sacola.find(i => i.id === id && i.cor === cor && i.tam === tam);
+    if (it) it.qtd += qtd; else sacola.push({ id, cor, tam, qtd });
+    guardar();
+  }
+  const validos = () => sacola.filter(i => temItem(i) > 0);   // a esgotada não entra no total
+  const somaPorPeca = l => l.reduce((m, i) => (m[i.id] = (m[i.id] || 0) + i.qtd, m), {});
+  const totalDe = l => {
+    if (!l.every(i => porId[i.id].preco != null)) return null;
+    const n = somaPorPeca(l);
+    return Object.keys(n).reduce((s, id) => s + subtotal(porId[id], n[id]), 0);
+  };
+  // o que o combo descontou, pra mostrar na sacola e na mensagem
+  const descontoCombo = l => { const n = somaPorPeca(l); return Object.keys(n).reduce((s, id) => { const p = porId[id]; return p.preco == null ? s : s + p.preco * n[id] - subtotal(p, n[id]); }, 0); };
+  function pintarSacola() {
+    const n = sacola.reduce((s, i) => s + i.qtd, 0);
+    $("#qtd-sacola").textContent = n || "";
+    $("#abrir-sacola").setAttribute("aria-label", n ? `Abrir sacola, ${plural(n, "item", "itens")}` : "Abrir sacola");
+    if (!sacola.length) {
+      $("#itens").innerHTML = `<div class="vazia"><p>Sua sacola está vazia.</p><a class="btn claro" href="#colecao" data-fechar>Ver a coleção</a></div>`;
+      $("#fechamento").hidden = true;
+      return;
+    }
+    $("#itens").innerHTML = sacola.map((i, k) => {
+      const p = porId[i.id], t = temItem(i);
+      const aviso = !t ? `<small class="falta">Esgotou. Tire da sacola pra enviar o pedido.</small>`
+        : i.ajustou ? `<small class="falta">${t === 1 ? "Só restou 1 unidade" : `Só restaram ${t} unidades`}.</small>` : "";
+      return `<div class="item${t ? "" : " sem-estoque"}">
+        <img src="${esc(p.fotos[i.cor][0])}" alt="">
+        <div><b>${esc(p.nome)}</b><span>${esc(corDe(i.cor).nome)}, ${esc(i.tam === "Único" ? "Tamanho único" : "Tam. " + i.tam)}${p.preco != null && t ? ` · ${reais(p.preco * i.qtd)}` : ""}</span>${aviso}
+          ${t ? `<div class="mini"><button data-k="${k}" data-d="-1" aria-label="Diminuir"${i.qtd <= 1 ? " disabled" : ""}>−</button><output>${i.qtd}</output><button data-k="${k}" data-d="1" aria-label="Aumentar"${i.qtd >= t ? " disabled" : ""}>+</button></div>` : ""}
+        </div>
+        <button class="tirar" data-tirar="${k}">Tirar</button>
+      </div>`;
+    }).join("");
+    const v = validos(), tot = totalDe(v);
+    $("#total").innerHTML = tot != null
+      ? `<span>${plural(v.reduce((s, i) => s + i.qtd, 0), "peça", "peças")}, sem o frete</span><span>${reais(tot)}</span>`
+      : `<span>Valores e frete</span><span style="font-weight:500">confirmados no WhatsApp</span>`;
+    const dc = tot != null ? descontoCombo(v) : 0;
+    $("#total-combo").textContent = dc > 0.004 ? `Combo aplicado: você economiza ${reais(dc)}.` : "";
+    $("#erro-sacola").textContent = "";
+    $("#fechamento").hidden = false;
+  }
+  $("#itens").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b || b.disabled) return;
+    if (b.dataset.tirar != null) sacola.splice(+b.dataset.tirar, 1);
+    else if (b.dataset.k != null) {
+      const it = sacola[+b.dataset.k];
+      it.qtd = Math.max(1, Math.min(temItem(it), it.qtd + +b.dataset.d));
+      delete it.ajustou;
+    }
+    guardar();
+  });
+  const js = $("#janela-sacola");
+  $("#abrir-sacola").onclick = () => {
+    pintarSacola();
+    clearTimeout(js._fechando); js.classList.remove("saindo");
+    if (!js.open) js.showModal();
+    // confere o estoque de novo antes de a pessoa enviar o pedido
+    recarregaEstoque(true).then(mudou => { if (mudou) { ajustaSacola(); pintarSacola(); pintarCatalogo(); } });
+  };
+  $("#fechamento").addEventListener("change", e => {
+    if (e.target.name === "entrega") $("#campo-cep").hidden = e.target.value !== "correios";
+  });
+  $("#cep").addEventListener("input", e => {
+    const d = e.target.value.replace(/\D/g, "").slice(0, 8);
+    e.target.value = d.length > 5 ? d.slice(0, 5) + "-" + d.slice(5) : d;
+    e.target.setCustomValidity("");
+  });
+  $("#fechamento").addEventListener("submit", e => {
+    e.preventDefault();
+    const nome = $("#nome").value.trim();
+    const ent = new FormData(e.target).get("entrega");
+    const cep = $("#cep").value.trim();
+    if (!nome) { $("#nome").focus(); return; }
+    if (ent === "correios" && cep.replace(/\D/g, "").length !== 8) {
+      $("#cep").setCustomValidity("Informe o CEP com 8 números."); $("#cep").reportValidity(); return;
+    }
+    if (sacola.some(i => !temItem(i))) { $("#erro-sacola").textContent = "Tire da sacola a peça que esgotou pra enviar o pedido."; return; }
+    const receber = ent === "correios" ? `Envio pelos Correios, CEP ${cep}` : "Combinar a entrega";
+    const codigo = registraPedido(nome, receber);
+    const linhas = sacola.map(i => {
+      const p = porId[i.id];
+      return `• ${i.qtd}x ${p.nome}, ${corDe(i.cor).nome}, ${tamTexto(i.tam)}${p.preco != null ? ` (${reais(p.preco * i.qtd)}${p.precoDe ? ", promoção" : ""})` : ""}`;
+    });
+    const tot = totalDe(sacola);
+    const txt = [
+      `Oi! Quero fazer um pedido pelo site da Ella G${codigo ? ` (nº ${codigo})` : ""}:`, "", ...linhas, "",
+      ...(tot != null && descontoCombo(sacola) > 0.004 ? [`Combo aplicado: -${reais(descontoCombo(sacola))}`] : []),
+      ...(tot != null ? [`Total das peças: ${reais(tot)}`] : []),
+      `Nome: ${nome}`,
+      `Entrega: ${receber}`
+    ].join("\n");
+    if (!temWhats) {
+      // o Direct não recebe texto pronto: o pedido vai copiado pra cliente colar na conversa
+      copia(txt);
+      window.open(whats(), "_blank", "noopener");
+      return;
+    }
+    window.open(whats(txt), "_blank", "noopener");
+  });
+
+  function copia(txt) {
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(txt).catch(() => copiaVelho(txt)); return; }
+    copiaVelho(txt);
+  }
+  function copiaVelho(txt) {
+    const t = document.createElement("textarea");
+    t.value = txt; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+    $("#fechamento").appendChild(t); t.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    t.remove();
+  }
+
+  /* O pedido também fica guardado no painel, com o mesmo número da mensagem.
+     O estoque só baixa quando a loja confirma a venda lá. Se a pessoa enviar a mesma
+     sacola de novo, vai o mesmo número e o painel não duplica o pedido. */
+  function registraPedido(nome, receber) {
+    if (!DB) return "";
+    const itens = sacola.map(i => {
+      const p = porId[i.id];
+      return { peca: i.id, cor: i.cor, tam: i.tam, qtd: i.qtd, nome: p.nome, corNome: corDe(i.cor).nome, preco: p.preco != null ? p.preco : null };
+    });
+    const total = totalDe(sacola);
+    const assinatura = JSON.stringify([itens, nome, receber]);
+    let ultimo = null;
+    try { ultimo = JSON.parse(sessionStorage.getItem("ellag-pedido")); } catch (e) {}
+    const codigo = ultimo && ultimo.a === assinatura ? ultimo.c : novoCodigo();
+    try { sessionStorage.setItem("ellag-pedido", JSON.stringify({ a: assinatura, c: codigo })); } catch (e) {}
+    try {
+      fetch(DB.url.replace(/\/+$/, "") + "/rest/v1/rpc/registra_pedido", {
+        method: "POST", keepalive: true,
+        headers: { apikey: DB.key, "Content-Type": "application/json" },
+        body: JSON.stringify({ p_loja: DB.loja, p_codigo: codigo, p_cliente: nome, p_receber: receber, p_obs: null, p_itens: itens, p_total: total })
+      }).catch(() => {});
+    } catch (e) {}
+    return codigo;
+  }
+  function novoCodigo() {
+    const letras = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", r = new Uint8Array(5);
+    crypto.getRandomValues(r);
+    return Array.from(r, x => letras[x % letras.length]).join("");
+  }
+
+  /* recado depois de adicionar */
+  let tRecado;
+  function recado(t) {
+    $("#recado-texto").textContent = t;
+    $("#recado").classList.add("ver");
+    clearTimeout(tRecado); tRecado = setTimeout(() => $("#recado").classList.remove("ver"), 4000);
+  }
+  $("#recado-ver").onclick = () => { $("#recado").classList.remove("ver"); $("#abrir-sacola").click(); };
+
+  ajustaSacola();
+  pintarSacola();
+}
+
+/* ---------- Dados: do painel (Supabase) ou, sem banco, do loja.js ---------- */
+(function () {
+  const DB = (window.SUPABASE && window.SUPABASE.url && window.SUPABASE.key && window.SUPABASE.loja) ? window.SUPABASE : null;
+  let foi = false;
+  // estoque null = sem controle (banco fora do ar ou ainda sem a tabela): tudo aparece disponível
+  function vai(d, estoque) {
+    if (foi) return; foi = true;
+    if (d && d.produtos) Object.keys(d).forEach(k => { window.LOJA[k] = d[k]; });
+    window.ESTOQUE = estoque || null;
+    iniciaLoja();
+  }
+  if (!DB) return vai(null, null);
+  const ctl = window.AbortController ? new AbortController() : null;
+  setTimeout(() => { if (ctl) ctl.abort(); vai(null, null); }, 6000);   // banco fora do ar: abre com o loja.js
+  const pega = caminho => fetch(DB.url.replace(/\/+$/, "") + "/rest/v1/" + caminho, { headers: { apikey: DB.key }, signal: ctl && ctl.signal })
+    .then(r => r.ok ? r.json() : null)
+    .catch(() => null);
+  Promise.all([pega("loja?id=eq." + encodeURIComponent(DB.loja) + "&select=dados"), pega("estoque?loja=eq." + encodeURIComponent(DB.loja) + "&select=peca,cor,tam,qtd")])
+    .then(r => vai(r[0] && r[0][0] && r[0][0].dados, r[1]));
+})();
+</script>
+</body>
+</html>
